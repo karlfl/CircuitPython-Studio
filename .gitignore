@@ -1,0 +1,15 @@
+out
+dist
+node_modules
+.vscode-test/
+*.vsix
+
+# AI working files stay out of the public repository
+CLAUDE.md
+AGENTS.md
+RESTART.md
+*HANDOFF*.md
+*handoff*.md
+claude_*.md
+CLAUDE_*.md
+.claude/

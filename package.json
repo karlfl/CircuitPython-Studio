@@ -1,0 +1,390 @@
+{
+  "name": "circuitpython-studio",
+  "publisher": "karlfl",
+  "displayName": "CircuitPython Studio",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "circuitpython-studio.mountDevice",
+        "category": "CircuitPython Studio",
+        "title": "Mount Device",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "circuitpython-studio.AddManualDevice",
+        "category": "CircuitPython Studio",
+        "title": "Add Device via Manual Entry",
+        "icon": "$(diff-added)"
+      },
+      {
+        "command": "circuitpython-studio.addNetworkDevice",
+        "category": "CircuitPython Studio",
+        "title": "Add Device via Network Discovery",
+        "icon": "$(diff-added)"
+      },
+      {
+        "command": "circuitpython-studio.removeDevice",
+        "category": "CircuitPython Studio",
+        "title": "Remove Device from Workspace",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "circuitpython-studio.viewDeviceInfo",
+        "category": "CircuitPython Studio",
+        "title": "View Device Info"
+      },
+      {
+        "command": "circuitpython-studio.openDeviceWebPage",
+        "category": "CircuitPython Studio",
+        "title": "Open Device Web Page"
+      },
+      {
+        "command": "circuitpython-studio.setDevicePassword",
+        "category": "CircuitPython Studio",
+        "title": "Store Device Credentials"
+      },
+      {
+        "command": "circuitpython-studio.removeDevicePassword",
+        "category": "CircuitPython Studio",
+        "title": "Clear Device Credentials"
+      },
+      {
+        "command": "circuitpython-studio.refreshWorkspaceDevices",
+        "category": "CircuitPython Studio",
+        "title": "Refresh Workspace Devices",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "circuitpython-studio.refreshNetworkDevices",
+        "category": "CircuitPython Studio",
+        "title": "Re-Scan for Devices",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "circuitpython-studio.openSerial",
+        "title": "Open Serial Console"
+      },
+      {
+        "command": "circuitpython-studio.newFile",
+        "category": "CircuitPython Studio",
+        "title": "New File",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "circuitpython-studio.newDirectory",
+        "category": "CircuitPython Studio",
+        "title": "New Directory",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "circuitpython-studio.deleteItem",
+        "category": "CircuitPython Studio",
+        "title": "Delete File",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "circuitpython-studio.renameItem",
+        "category": "CircuitPython Studio",
+        "title": "Rename",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "circuitpython-studio.openItem",
+        "category": "CircuitPython Studio",
+        "title": "Open File",
+        "icon": "$(file)"
+      },
+      {
+        "command": "circuitpython-studio.downloadDevice",
+        "category": "CircuitPython Studio",
+        "title": "Clone Device to Workspace"
+      },
+      {
+        "command": "circuitpython-studio.uploadWorkspaceItems",
+        "category": "CircuitPython Studio",
+        "title": "Upload Workspace Files/Folders"
+      }
+    ],
+    "configuration": {
+      "title": "CircuitPython Studio",
+      "properties": {
+        "circuitpython-studio.editableFileExtensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "py",
+            "txt",
+            "toml",
+            "json",
+            "html",
+            "css",
+            "js",
+            "md",
+            "csv",
+            "yaml",
+            "yml"
+          ],
+          "description": "File extensions that CircuitPython Studio allows opening in the device tree."
+        },
+        "circuitpython-studio.downloadExclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            ".metadata_never_index",
+            ".Trashes",
+            ".Trash-1000",
+            ".Spotlight-V100",
+            ".fseventsd",
+            ".DS_Store",
+            "._*",
+            "__pycache__"
+          ],
+          "description": "File and directory names to exclude when downloading from CircuitPython devices. Supports * wildcards."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "circuitpython",
+          "title": "Circuit Python Studio",
+          "icon": "$(snake)"
+        }
+      ]
+    },
+    "views": {
+      "circuitpython": [
+        {
+          "id": "circuitpythonExplorer",
+          "name": "Workspace Devices",
+          "icon": "resources/circuitpython.svg"
+        },
+        {
+          "id": "circuitpythonDiscovery",
+          "name": "Network Devices",
+          "icon": "resources/circuitpython.svg"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "circuitpython-studio.deleteItem",
+          "when": "false"
+        },
+        {
+          "command": "circuitpython-studio.renameItem",
+          "when": "false"
+        },
+        {
+          "command": "circuitpython-studio.openItem",
+          "when": "false"
+        },
+        {
+          "command": "circuitpython-studio.openDeviceWebPage",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "circuitpython-studio.addNetworkDevice",
+          "when": "view == circuitpythonExplorer",
+          "arguments": [],
+          "group": "navigation@2"
+        },
+        {
+          "command": "circuitpython-studio.refreshNetworkDevices",
+          "when": "view == circuitpythonDiscovery",
+          "group": "navigation@3"
+        },
+        {
+          "command": "circuitpython-studio.refreshWorkspaceDevices",
+          "when": "view == circuitpythonExplorer",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "circuitpython-studio.newFile",
+          "when": "view == circuitpythonDiscovery && ( viewItem == device || viewItem == directory)",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "inline@1"
+        },
+        {
+          "command": "circuitpython-studio.newDirectory",
+          "when": "view == circuitpythonDiscovery && ( viewItem == device || viewItem == directory)",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "inline@2"
+        },
+        {
+          "command": "circuitpython-studio.removeDevice",
+          "when": "view == circuitpythonExplorer && viewItem == device",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "inline@5"
+        },
+        {
+          "command": "circuitpython-studio.deleteItem",
+          "when": "view == circuitpythonDiscovery && ( viewItem == file || viewItem == directory)",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "inline@6"
+        },
+        {
+          "command": "circuitpython-studio.renameItem",
+          "when": "view == circuitpythonDiscovery && ( viewItem == file || viewItem == directory)",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "inline@7"
+        },
+        {
+          "command": "circuitpython-studio.newFile",
+          "when": "(view == circuitpythonDiscovery && ( viewItem == device || viewItem == directory))",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "1_create@1"
+        },
+        {
+          "command": "circuitpython-studio.newDirectory",
+          "when": "(view == circuitpythonDiscovery && ( viewItem == device || viewItem == directory))",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "1_create@2"
+        },
+        {
+          "command": "circuitpython-studio.uploadWorkspaceItems",
+          "when": "(view == circuitpythonDiscovery || view == circuitpythonExplorer) && ( viewItem == device || viewItem == directory)",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "2_transfer@1"
+        },
+        {
+          "command": "circuitpython-studio.downloadDevice",
+          "when": "view == circuitpythonDiscovery && viewItem == device",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "2_transfer@2"
+        },
+        {
+          "command": "circuitpython-studio.deleteItem",
+          "when": "view == circuitpythonDiscovery && ( viewItem == file || viewItem == directory)",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "3_manage@1"
+        },
+        {
+          "command": "circuitpython-studio.renameItem",
+          "when": "view == circuitpythonDiscovery && ( viewItem == file || viewItem == directory)",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "3_manage@2"
+        },
+        {
+          "command": "circuitpython-studio.removeDevice",
+          "when": "view == circuitpythonExplorer && viewItem == device",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "3_manage@3"
+        },
+        {
+          "command": "circuitpython-studio.setDevicePassword",
+          "when": "viewItem == device",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "4_credentials@1"
+        },
+        {
+          "command": "circuitpython-studio.removeDevicePassword",
+          "when": "viewItem == device",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "4_credentials@2"
+        },
+        {
+          "command": "circuitpython-studio.openSerial",
+          "when": "viewItem == device",
+          "group": "5_serial@1"
+        },
+        {
+          "command": "circuitpython-studio.viewDeviceInfo",
+          "when": "viewItem == device",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "6_device_info@1"
+        },
+        {
+          "command": "circuitpython-studio.openDeviceWebPage",
+          "when": "viewItem == device",
+          "arguments": [
+            "${viewItem}"
+          ],
+          "group": "6_device_info@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/vscode": "^1.146.0",
+    "@types/ws": "^8.18.2",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "eslint": "^10.5.0",
+    "ts-loader": "^9.6.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1",
+    "webpack": "^5.107.2",
+    "webpack-cli": "^7.0.3"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  },
+  "dependencies": {
+    "bonjour-service": "^1.4.4",
+    "ws": "^8.23.4"
+  }
+}
