@@ -1,73 +1,58 @@
-# CircuitPython Studio README
+# CircuitPython Studio
 
-This is the README for your extension "CircuitPython Studio". After writing up a brief description, we recommend including the following sections.
+CircuitPython Studio is a Visual Studio Code extension for discovering, managing, and developing with CircuitPython devices over a network.
+
+It provides device discovery, remote filesystem management, an interactive serial console, and workspace synchronization.
 
 ## Features
 
-CircuitPython device files can be downloaded into `CPDevices/<device>` in the open workspace. Double-click a Workspace Device to reveal its downloaded folder in Explorer. The device right-click menu can open its web page. Drag files or folders from the Explorer onto a device or directory in the Network Devices tree to upload them. You can also use **Upload Workspace Files/Folders** from the Network Devices tree or Command Palette. Files and folders added, changed, or deleted under a downloaded device's workspace folder are synchronized to that device automatically. Matching remote files are overwritten; local deletions are mirrored on the device.
+### Device Discovery and Management
+- Discover CircuitPython devices on your local network.
+- Add devices to your workspace.
+- View device information and filesystem details.
+- Open a device's web interface.
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+### Remote File Management
+- Browse device files and directories directly in VS Code.
+- Create, edit, rename, and delete files and folders.
+- Upload files and directories recursively.
+- Drag files and folders from VS Code Explorer onto devices or directories in the Network Devices tree.
 
-For example if there is an image subfolder under your extension project workspace:
-
-\!\[feature X\]\(images/feature-x.png\)
-
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+### Workspace Integration
+- Download device files into `CPDevices/<device>` in your workspace.
+- Click a Workspace Device to reveal its downloaded folder in Explorer.
+- Overwrite matching remote files when local files change.
+- 
+### Interactive Serial Console
+- Open a serial console through VS Code's integrated terminal.
+- View CircuitPython output.
+- Interact with the CircuitPython REPL.
+- Send keyboard input and control commands.
 
 ## Requirements
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+- Visual Studio Code
+- A CircuitPython device supporting Web Workflow
+- Network connectivity between VS Code and the device
+- CircuitPython Web Workflow configured with the appropriate Wi-Fi and API credentials via the settings.toml file
 
-## Extension Settings
+## Getting Started
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+1. Install CircuitPython Studio VS Code Extension.
+2. Configure Web Workflow on your CircuitPython device.
+3. Open the CircuitPython Studio device view.
+4. Discover available network devices.
+5. Add a device to your workspace.
+6. Browse its files, open the serial console, or download its files for local development.
 
-For example:
+## Workspace Synchronization
 
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
+Downloaded device files are stored in the `CPDevices` directory of your workspace.
 
 ## Release Notes
 
-Users appreciate release notes as you update your extension.
+### 0.0.1
 
-### 1.0.0
+Initial development release of CircuitPython Studio.
 
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+Includes network discovery, device management, remote file operations, workspace synchronization, and interactive serial console support.

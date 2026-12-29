@@ -3,7 +3,9 @@
   "publisher": "karlfl",
   "displayName": "CircuitPython Studio",
   "description": "",
+  "icon": "resources/CPStudioLogoSm.png",
   "version": "0.0.1",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.146.0"
   },
@@ -11,6 +13,10 @@
     "Other"
   ],
   "activationEvents": [],
+  "repository": {
+    "type": "git",
+    "url": "YOUR_ACTUAL_GITHUB_REPOSITORY_URL"
+  },
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
