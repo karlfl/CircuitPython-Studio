@@ -14,20 +14,20 @@ It provides device discovery, remote filesystem management, an interactive seria
 
 ### Remote File Management
 - Browse device files and directories directly in VS Code.
-- Create, edit, rename, and delete files and folders.
+- Create, edit, rename, and delete files and folders directly on the device.
 - Upload files and directories recursively.
-- Drag files and folders from VS Code Explorer onto devices or directories in the Network Devices tree.
+- Drag files and folders onto devices or directories in the Network Devices tree.
 
 ### Workspace Integration
 - Download device files into `CPDevices/<device>` in your workspace.
 - Click a Workspace Device to reveal its downloaded folder in Explorer.
-- Overwrite matching remote files when local files change.
-- 
+- Upload workspace files to sync changes with device.
+
 ### Interactive Serial Console
 - Open a serial console through VS Code's integrated terminal.
 - View CircuitPython output.
 - Interact with the CircuitPython REPL.
-- Send keyboard input and control commands.
+- Send keyboard input and control commands through REPL console.
 
 ## Requirements
 
@@ -38,12 +38,12 @@ It provides device discovery, remote filesystem management, an interactive seria
 
 ## Getting Started
 
-1. Install CircuitPython Studio VS Code Extension.
-2. Configure Web Workflow on your CircuitPython device.
+1. Install the CircuitPython Studio VS Code Extension.
+2. Install CircuitPython and configure Web Workflow on your CircuitPython device.
 3. Open the CircuitPython Studio device view.
-4. Discover available network devices.
-5. Add a device to your workspace.
-6. Browse its files, open the serial console, or download its files for local development.
+4. If necessary refresh the Network Devices view.
+5. Browse its files, open the serial console
+6. To work on files locally, use the Clone Network Device context menu item to download the files to the currently open workspace
 
 ## Workspace Synchronization
 
